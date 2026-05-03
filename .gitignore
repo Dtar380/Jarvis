@@ -1,0 +1,3 @@
+# Ignore IDE specific files and folders
+.vscode/
+.idea/

@@ -1,0 +1,48 @@
+We will be building an AI assistant inspired by JARVIS, Tony Stark's AI assistant on the MCU.
+
+The AI assistant will hear voice prompts (we would more than likely need Speech to Text STT functionality for this)
+The AI assistant will then process them and run it through an AI model to think of a proper action or response.
+The best thing I've thought to do this is building it around Ollama, since creating our own AI and training it will be over complicated.
+This way we will also be able to run it purely locally without needing any AI subscription, which is the main goal, having a locally administered AI assistant.
+The AI Assistant should be able to perform the following tasks:
+ - Natural conversation
+ - Opening and closing applications
+ - File operations (create, delete, copy, search, etc)
+ - System control (volume, brightness, shutdown, play, pause, etc)
+ - Web searches and information look up
+ - Ability to attach related information or news to the currently assigned task or conversation based on context (ej. I ask the assistant to open Twitch and he shows me the trending topics and games)
+ - Email and messaging
+ - Custom scripts/automation (useful to give each user the ability to create scripts for their tailored needs)
+The AI assistant should always ask for confirmation when doing a privileged or a irreversible operation. The confirmations should be asked via voice and received via voice prompting too.
+
+To enable the assistant we will use the name as the wake word.
+
+The AI assistant shouldn't take an excessively long time to generate responses, and the response form the AI should be transformed from text to speech (TTS) on the go while it generates it, making the conversation feel more natural.
+The agent should have added some parameters for sarcasm, humor and other things that can make it seem more human and friendly, but this should be adjustable to each user needs.
+
+I don't know about the use of plugins on this project but maybe we could expose some things on our project so that people can add custom plugins.
+
+Every parameter for the agent as well as permissions, tools, directories with plugins and others should be able to be configured and set by the user both by editing the file or via a GUI.
+
+The GUI of the assistant should be minimal and barely cluttered, the few things that come to mind are:
+ - waveforms for the input and output sounds, so that the user can see when the AI is talking or when the AI is receiving their prompts
+ - Dashboard with current running tasks
+ - Dashboard with resources consumption
+ - Log of current conversation in real time so the user can check for miss spelled words and modify them and re-prompt it
+ - A menu for configuring everything related, maybe with different screens for agent config, tasks config, permissions config, etc
+The logs should also be saved into some directory after closing the app or the context window with at the beginning of each prompt who said the thing, so the user can identify if it was them who said it or the AI.
+
+The languages Im more familiar are Python and Typescript, so we could do a web based GUI and python as the backend bridging the GUI, the Ollama model and the rest of the functionality.
+The frameworks I have most knowledge about are FastAPI on Python and React on Typescript, so I was thinking of a Python/FastAPI + Tauri + Typescript/React app.
+
+The AI assistant will run locally, and currently it should be focused on working on the Windows OS, but when we may finish all windows functionalities we may move to make it compatible with Linux and MacOS.
+
+The MPV should comply with everything stated above, but the priority order is:
+ 1. STT -> prompt -> result -> TTS + Natural conversation ability, so that we can interact with our model and see that it is there
+ 2. All the tasks listed above except of custom  scripts since those will be added later on by the user and some defaults made by us
+ 3. GUI app
+
+I have no preference on the engines and other things, im open for suggestions, but I would like to have the best and most efficient ones for doing the required tasks, so give me the best one you can find for each task, although the AI model should be one single AI model, so choose the best that could fit all purposes.
+
+Generate a detailed and extensive roadmap, with list of tools and dependencies, project structure and initialization, git guidelines, milestones with indicative deadlines, and other things you may need to add or thing are useful on the roadmap.
+Generate it fully on markdown format and append it to a ROADMAP.md file.
